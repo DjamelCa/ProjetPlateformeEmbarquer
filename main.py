@@ -4,7 +4,9 @@ from time import ticks_ms, ticks_diff, sleep_ms
 from random import randint
 from ssd1306 import SSD1306_I2C
 
+# =========================
 # Configuration des composants
+# =========================
 
 pot = ADC(Pin(1))
 pot.atten(ADC.ATTN_11DB)
@@ -26,7 +28,9 @@ i2c = SoftI2C(
 
 oled = SSD1306_I2C(128, 64, i2c)
 
+# =========================
 # Variables du jeu
+# =========================
 
 etat = "ATTENTE"
 mode = "Facile"
@@ -34,6 +38,7 @@ temps_max = 1000
 
 records = {
     "Facile": None,
+    "Moyen": None,
     "Difficile": None
 }
 
@@ -51,7 +56,9 @@ dernier_changement = ticks_ms()
 
 derniere_lecture = ticks_ms()
 
+# =========================
 # Gestion de l'ecran
+# =========================
 
 def afficher(*lignes):
     oled.fill(0)
@@ -61,19 +68,27 @@ def afficher(*lignes):
 
     oled.show()
 
+# =========================
 # Gestion de la difficulte
+# =========================
 
 def lire_difficulte():
     global mode, temps_max
 
     valeur = pot.read_u16()
 
-    if valeur < 32768:
+    if valeur < 21845:
         mode = "Facile"
         temps_max = 1000
+
+    elif valeur < 43690:
+        mode = "Moyen"
+        temps_max = 500
+
     else:
         mode = "Difficile"
-        temps_max = 500
+        temps_max = 250
+
 
 def texte_record():
     record = records[mode]
@@ -82,6 +97,7 @@ def texte_record():
         return "Record: --"
 
     return "Record: " + str(record) + "ms"
+
 
 def afficher_menu():
     afficher(
@@ -92,7 +108,9 @@ def afficher_menu():
         "Appuie: jouer"
     )
 
-# Gestion du bouton avec anti-rebond
+# =========================
+# Gestion du bouton
+# =========================
 
 def lire_bouton():
     global ancien_bouton
@@ -106,6 +124,7 @@ def lire_bouton():
         ancien_bouton = valeur
         dernier_changement = maintenant
 
+    # Anti-rebond de 20 ms
     if ticks_diff(maintenant, dernier_changement) >= 20:
 
         if valeur != bouton_stable:
@@ -116,7 +135,9 @@ def lire_bouton():
 
     return None
 
-# Gestion du buzzer sans attente bloquante
+# =========================
+# Gestion du buzzer
+# =========================
 
 def jouer_son(frequence, duree):
     global son_actif, debut_son, duree_son
@@ -128,6 +149,7 @@ def jouer_son(frequence, duree):
     duree_son = duree
     son_actif = True
 
+
 def gerer_son():
     global son_actif
 
@@ -136,7 +158,9 @@ def gerer_son():
             buzzer.duty_u16(65535)
             son_actif = False
 
+# =========================
 # Commencer une partie
+# =========================
 
 def commencer_partie():
     global etat, debut_attente, delai
@@ -153,15 +177,20 @@ def commencer_partie():
 
     led.value(1)
 
+    # Delai aleatoire entre 2 et 5 secondes
     delai = randint(2000, 5000)
+
     debut_attente = ticks_ms()
     etat = "PREPARATION"
 
+# =========================
 # Signal de depart
+# =========================
 
 def signal_depart():
     global etat, debut_reaction
 
+    # Ecran lumineux avec texte noir
     oled.fill(1)
 
     oled.text("GO !!!", 40, 20, 0)
@@ -172,12 +201,15 @@ def signal_depart():
     debut_reaction = ticks_ms()
     etat = "REACTION"
 
-# Victoire
+# =========================
+# Affichage du resultat
+# =========================
 
 def afficher_resultat(temps):
     global etat
 
     record = records[mode]
+
     nouveau_record = record is None or temps < record
 
     if nouveau_record:
@@ -193,10 +225,14 @@ def afficher_resultat(temps):
         "Appuie: menu"
     )
 
+    # Son aigu pour une reussite
     jouer_son(3000, 200)
+
     etat = "RESULTAT"
 
-# Echec
+# =========================
+# Gestion des echecs
+# =========================
 
 def afficher_echec(message):
     global etat
@@ -211,10 +247,14 @@ def afficher_echec(message):
         "Appuie: menu"
     )
 
+    # Son grave pour un echec
     jouer_son(1000, 500)
+
     etat = "ECHEC"
 
+# =========================
 # Logique principale du jeu
+# =========================
 
 def gerer_jeu():
     global etat, derniere_lecture
@@ -222,10 +262,14 @@ def gerer_jeu():
     appui = lire_bouton()
     maintenant = ticks_ms()
 
+    # Etat 1 : menu principal
+
     if etat == "ATTENTE":
 
         if ticks_diff(maintenant, derniere_lecture) >= 100:
+
             ancien_mode = mode
+
             lire_difficulte()
 
             if ancien_mode != mode:
@@ -236,6 +280,8 @@ def gerer_jeu():
         if appui is not None:
             commencer_partie()
 
+    # Etat 2 : preparation
+
     elif etat == "PREPARATION":
 
         if appui is not None:
@@ -245,8 +291,11 @@ def gerer_jeu():
 
             if bouton.value() == 0:
                 afficher_echec("Faux depart !")
+
             else:
                 signal_depart()
+
+    # Etat 3 : reaction
 
     elif etat == "REACTION":
 
@@ -264,21 +313,30 @@ def gerer_jeu():
                 afficher_echec("Trop lent !")
 
         elif ticks_diff(maintenant, debut_reaction) > temps_max + 20:
+
             afficher_echec("Trop lent !")
+
+    # Etats 4 et 5 : resultat ou echec
 
     elif etat == "RESULTAT" or etat == "ECHEC":
 
         if appui is not None:
+
             etat = "ATTENTE"
+
             lire_difficulte()
             afficher_menu()
 
+# =========================
 # Initialisation
+# =========================
 
 lire_difficulte()
 afficher_menu()
 
+# =========================
 # Boucle principale
+# =========================
 
 while True:
     try:
@@ -287,8 +345,10 @@ while True:
 
     except OSError as erreur:
         print("Erreur materielle :", erreur)
+
         led.value(0)
         buzzer.duty_u16(65535)
+
         break
 
     sleep_ms(1)
