@@ -321,7 +321,7 @@ L'intelligence artificielle a donc servi d'outil d'assistance à la programmatio
 
 # Conclusion
 
-Ce projet m'a permis de mettre en pratique les connaissances acquises dans le cours de système embarqué interactif.
+Ce projet m'a permis de mettre en pratique les connaissances acquises dans le cours de Programmation de plateformes embarquées.
 
 J'ai utilisé des entrées analogiques et numériques, une sortie PWM, une sortie numérique ainsi que la communication I2C.
 
