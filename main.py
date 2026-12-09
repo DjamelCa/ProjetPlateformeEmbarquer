@@ -27,8 +27,8 @@ buzzer.freq(2000)
 buzzer.duty_u16(65535)
 
 # Ecran OLED
-# SDA : A4
-# SCL : A5
+# SDA : A1
+# SCL : A2
 
 i2c = SoftI2C(sda=Pin(2), scl=Pin(3), freq=100000)
 
