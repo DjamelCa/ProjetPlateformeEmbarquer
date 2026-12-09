@@ -1,168 +1,33 @@
-# 🎮 Reflex Challenge
 
-## 👤 Informations générales
+# 🏆 Livrable final — Version finale du projet
 
-- **Étudiant :** Djamel Eddine Benaros
-- **Numéro de DA :** 2496189
-- **Cours :** 420-314 — Système embarqué interactif
-- **Session :** Automne 2026
-- **Projet :** Individuel
-- **Plateforme :** Arduino Nano ESP32
-- **Langage :** MicroPython
+## 🎮 Présentation de la version finale
 
----
+La version finale de Reflex Challenge est un jeu interactif permettant de mesurer le temps de réaction du joueur.
 
-# 📋 Livrable 1 — Planification du projet
+Tous les composants sont intégrés dans un programme principal développé en MicroPython sur l'Arduino Nano ESP32.
 
-## Présentation du projet
+Le jeu propose trois niveaux de difficulté, des effets visuels et sonores, ainsi qu'un système de sauvegarde permanente des meilleurs temps de réaction.
 
-Reflex Challenge est un jeu interactif permettant de mesurer le temps de réaction d'un joueur à l'aide d'un Arduino Nano ESP32.
+## ✅ Fonctionnalités finales
 
-Le joueur doit attendre l'apparition d'un signal visuel sur un écran OLED avant d'appuyer le plus rapidement possible sur un bouton. Son temps de réaction est ensuite calculé et affiché en millisecondes.
-
-Le projet combine plusieurs composants électroniques afin de créer une expérience interactive, autonome et amusante.
-
-## 🎯 Objectifs
-
-- Mesurer le temps de réaction du joueur.
-- Proposer plusieurs niveaux de difficulté.
-- Détecter les faux départs.
-- Afficher les résultats sur un écran OLED.
-- Produire des signaux sonores et lumineux.
-- Conserver les meilleurs temps de réaction en mémoire RAM.
-- Créer une interface simple et intuitive.
-
-## 🧰 Matériel utilisé
-
-| Composant | Utilité |
-|---|---|
-| Arduino Nano ESP32 | Contrôle du système |
-| Écran OLED SSD1306 128 × 64 | Affichage du jeu et des résultats |
-| Potentiomètre | Sélection de la difficulté |
-| Bouton-poussoir | Interaction avec le joueur |
-| Buzzer passif | Effets sonores |
-| LED intégrée | Signal lumineux |
-| Breadboard | Connexion des composants |
-| Fils Dupont | Branchement électrique |
-| Câble USB-C | Alimentation et programmation |
-| Carton | Fabrication du boîtier |
-
-## ⚙️ Fonctionnement prévu
-
-1. Le joueur sélectionne une difficulté avec le potentiomètre.
-2. Il appuie sur le bouton pour commencer.
-3. Le système attend pendant une durée aléatoire.
-4. L'écran affiche le signal GO.
-5. Le joueur appuie le plus rapidement possible.
-6. Le système calcule son temps de réaction.
-7. Le résultat est affiché à l'écran.
-8. Si le joueur appuie trop tôt, un faux départ est détecté.
-
-## 🆕 Nouveau composant
-
-Le nouveau composant principal utilisé dans ce projet est un écran OLED SSD1306.
-
-Cet écran communique avec l'Arduino grâce au protocole I2C. Il permet d'afficher du texte, des résultats, des menus et des animations.
-
----
-
-# 🔌 Livrable 2 — Tests individuels des composants
-
-Avant d'intégrer tous les composants dans le programme principal, chaque composant a été testé individuellement.
-
-## 1. Potentiomètre
-
-Le potentiomètre est utilisé comme entrée analogique.
-
-Il permet de sélectionner le niveau de difficulté en fonction de sa position.
-
-### Test réalisé
-
-Lecture des valeurs analogiques dans le terminal MicroPython.
-
-### Résultat
-
-Les valeurs changent correctement lorsque le potentiomètre est tourné.
-
-- Valeur minimale : environ 0
-- Valeur maximale sur 12 bits : 4095
-- Valeur maximale avec read_u16() : 65535
-
-**Statut : ✅ Fonctionnel**
-
-## 2. Bouton-poussoir
-
-Le bouton-poussoir est utilisé comme entrée numérique.
-
-Il permet de commencer une partie et de mesurer le temps de réaction du joueur.
-
-La résistance interne PULL_UP est utilisée afin d'obtenir un état stable lorsque le bouton n'est pas enfoncé.
-
-| État | Valeur |
-|---|---|
-| Bouton relâché | 1 |
-| Bouton enfoncé | 0 |
-
-**Statut : ✅ Fonctionnel**
-
-## 3. Écran OLED
-
-L'écran OLED est utilisé pour afficher les informations du jeu.
-
-Un test de communication I2C a été effectué afin de détecter son adresse.
-
-Adresse détectée : 0x3C (60 en décimal).
-
-L'affichage de texte et des animations a également été testé.
-
-**Statut : ✅ Fonctionnel**
-
-## 4. Buzzer passif
-
-Le buzzer est contrôlé à l'aide du PWM.
-
-Plusieurs fréquences ont été testées afin de produire différents sons.
-
-Le buzzer permet de distinguer :
-
-- Une réaction réussie.
-- Un faux départ.
-- Un dépassement du temps maximal.
-- Un nouveau record.
-
-**Statut : ✅ Fonctionnel**
-
-## 5. LED intégrée
-
-La LED intégrée de l'Arduino est utilisée comme sortie numérique.
-
-Elle permet de fournir un signal lumineux et de clignoter pendant l'animation de victoire.
-
-**Statut : ✅ Fonctionnel**
-
-## 📊 Résumé des tests
-
-| Composant | Type | Résultat |
-|---|---|---|
-| Potentiomètre | Entrée analogique | ✅ |
-| Bouton-poussoir | Entrée numérique | ✅ |
-| Écran OLED | Sortie I2C | ✅ |
-| Buzzer | Sortie PWM | ✅ |
-| LED intégrée | Sortie numérique | ✅ |
-
----
-
-# 🧩 Livrable 3 — Intégration du système
-
-## Intégration des composants
-
-Après les tests individuels, tous les composants ont été intégrés dans un seul programme principal.
-
-Le système permet de sélectionner une difficulté, de commencer une partie, de mesurer le temps de réaction et d'afficher le résultat.
+- Sélection de trois niveaux de difficulté.
+- Délai de départ aléatoire entre 2 et 5 secondes.
+- Mesure du temps de réaction en millisecondes.
+- Détection des faux départs.
+- Détection des réactions trop lentes.
+- Affichage des résultats sur l'écran OLED.
+- Sauvegarde permanente des records dans un fichier JSON.
+- Chargement automatique des records au démarrage.
+- Animation de victoire lors d'un nouveau record.
+- Effets sonores avec le buzzer.
+- Clignotement de la DEL intégrée.
+- Gestion des erreurs matérielles.
+- Gestion anti-rebond du bouton.
 
 ## 🎚️ Niveaux de difficulté
 
-Le potentiomètre permet de sélectionner trois niveaux.
+Le joueur sélectionne sa difficulté en tournant le potentiomètre.
 
 | Difficulté | Temps maximal |
 |---|---:|
@@ -170,326 +35,138 @@ Le potentiomètre permet de sélectionner trois niveaux.
 | 🟡 Moyen | 750 ms |
 | 🔴 Difficile | 500 ms |
 
-La difficulté est déterminée à partir de la valeur analogique du potentiomètre.
+Chaque difficulté possède son propre record.
 
-| Valeur analogique sur 16 bits | Difficulté |
-|---|---|
-| 0 à 21844 | Facile |
-| 21845 à 43689 | Moyen |
-| 43690 à 65535 | Difficile |
+## 💾 Sauvegarde des records
 
-## 🔄 Machine à états
+Les meilleurs temps de réaction sont conservés dans un fichier nommé `records.json`, enregistré dans la mémoire interne de l'Arduino Nano ESP32.
 
-Le programme utilise une machine à états afin d'organiser les différentes étapes du jeu.
+Lorsqu'un joueur réalise un nouveau record, le programme :
 
-| État | Description |
-|---|---|
-| ATTENTE | Menu principal et sélection de la difficulté |
-| PREPARATION | Attente du signal de départ |
-| REACTION | Mesure du temps de réaction |
-| RESULTAT | Affichage du résultat |
-| ECHEC | Faux départ ou dépassement du temps |
-| ANIMATION_RECORD | Animation lors d'un nouveau record |
+1. Met à jour le record de la difficulté sélectionnée.
+2. Enregistre les données dans un fichier temporaire `records.tmp`.
+3. Renomme le fichier temporaire en `records.json`.
+4. Déclenche l'animation de victoire.
 
-### Déroulement d'une partie
+Au démarrage, le programme charge automatiquement les records précédemment enregistrés.
 
-```mermaid
-flowchart TD
-    A[Menu principal] --> B[Appui sur le bouton]
-    B --> C[Attente aleatoire]
-    C --> D{Appui trop tot ?}
-    D -->|Oui| E[Faux depart]
-    D -->|Non| F[Signal GO]
-    F --> G{Reaction dans le temps ?}
-    G -->|Non| H[Echec]
-    G -->|Oui| I{Nouveau record ?}
-    I -->|Oui| J[Animation de victoire]
-    I -->|Non| K[Resultat]
-    J --> K
-    K --> A
-    E --> A
-    H --> A
-```
+Cette fonctionnalité permet de conserver les meilleurs temps même lorsque l'Arduino est éteint ou redémarré, à condition que la sauvegarde ait réussi.
 
-## ⏱️ Gestion du temps
+Si aucun fichier de sauvegarde n'est disponible, les records sont initialisés sans valeur.
 
-Le programme utilise les fonctions ticks_ms() et ticks_diff() de MicroPython.
-
-Ces fonctions permettent de mesurer le temps sans bloquer le programme pendant les différentes étapes du jeu.
-
-Le délai avant le signal GO est choisi aléatoirement entre 2 et 5 secondes.
-
-Une gestion anti-rebond de 20 millisecondes est également utilisée pour éviter les appuis multiples involontaires.
-
-## 🔊 Rétroactions
-
-Le système utilise trois formes de rétroaction.
-
-| Type | Composant | Utilisation |
-|---|---|---|
-| Visuelle | Écran OLED | Menu, signal GO, résultats |
-| Lumineuse | LED intégrée | Signal et animation |
-| Sonore | Buzzer | Réussite, échec et victoire |
-
----
-
-# 🏆 Livrable final — Version finale du projet
-
-## Fonctionnalités finales
-
-- Sélection de trois niveaux de difficulté.
-- Délai de départ aléatoire.
-- Mesure du temps de réaction en millisecondes.
-- Détection des faux départs.
-- Détection des réactions trop lentes.
-- Affichage des résultats.
-- Conservation des records en mémoire RAM.
-- Animation lors d'un nouveau record.
-- Effets sonores.
-- Clignotement de la LED.
-- Gestion des erreurs matérielles.
-- Fonctionnement autonome prévu au démarrage.
-
-
-## 💾 Gestion des records
-
-Les meilleurs temps de réaction sont conservés dans la mémoire RAM de l'Arduino Nano ESP32.
-
-Chaque niveau de difficulté possède son propre record :
-
-- Facile
-- Moyen
-- Difficile
-
-Lorsqu'un joueur réalise un meilleur temps, le record est automatiquement mis à jour.
-
-Les records sont conservés tant que l'Arduino reste allumé. Ils sont réinitialisés lorsque l'Arduino est éteint ou redémarré.
-
+Le fichier `records.json` est généré automatiquement par le programme. Il n'est donc pas nécessaire de le déposer sur GitHub.
 
 ## 🎉 Animation de victoire
 
-Lorsqu'un joueur réalise un nouveau record, une animation spéciale est déclenchée.
+Lorsqu'un joueur réalise un nouveau record, une animation spéciale de quatre secondes est déclenchée.
 
-Cette animation comprend :
-
-- Un trophée dessiné sur l'écran OLED.
-- Des confettis animés.
-- Un message clignotant.
-- Une mélodie de victoire.
-- Le clignotement de la LED intégrée.
-- L'affichage du nouveau temps de réaction.
-
-L'animation dure environ 4 secondes.
-
-Le trophée est affiché pendant les deux premières secondes, puis le nouveau record apparaît.
-
-## 🛡️ Gestion des erreurs
-
-Plusieurs situations sont prises en compte dans le programme :
-
-| Situation | Comportement |
+| Élément | Description |
 |---|---|
-| Appui avant le signal GO | Faux départ |
-| Réaction trop lente | Échec |
-| Appuis parasites | Filtrage anti-rebond |
-| Écran OLED non détecté | Message d'erreur dans le terminal |
-| Erreur matérielle pendant le jeu | Arrêt du jeu et désactivation des sorties |
+| 🏆 Trophée | Affiché pendant les deux premières secondes |
+| 🎊 Confettis | Animation rafraîchie toutes les 100 ms |
+| 📝 Message | Texte « NOUVEAU RECORD » clignotant |
+| 🎵 Mélodie | Mélodie de victoire composée de six notes |
+| 💡 DEL | Clignotement toutes les 100 ms |
+| ⏱️ Résultat | Affichage du nouveau temps de réaction |
 
----
+À la fin de l'animation, le joueur peut consulter son résultat et retourner au menu principal en appuyant sur le bouton.
 
-# 🔧 Documentation technique
+## 🔄 Machine à états finale
 
-## Branchement final des composants
+Le programme utilise six états.
 
-### Écran OLED SSD1306
+| État | Fonction |
+|---|---|
+| ATTENTE | Menu et sélection de la difficulté |
+| PREPARATION | Attente aléatoire avant le signal |
+| REACTION | Mesure du temps de réaction |
+| ANIMATION_RECORD | Animation de victoire |
+| RESULTAT | Affichage du résultat |
+| ECHEC | Faux départ ou réaction trop lente |
 
-| Broche OLED | Arduino Nano ESP32 | GPIO |
-|---|---|---:|
-| VCC | 3.3V | — |
-| GND | GND | — |
-| SDA | A1 | 2 |
-| SCL | A2 | 3 |
+## ⏱️ Gestion du temps
 
-### Potentiomètre
+Les fonctions `ticks_ms()` et `ticks_diff()` permettent de gérer les différentes étapes du jeu sans utiliser de longues attentes bloquantes.
 
-| Broche | Arduino Nano ESP32 | GPIO |
-|---|---|---:|
-| Patte gauche | GND | — |
-| Patte centrale | A0 | 1 |
-| Patte droite | 3.3V | — |
+| Paramètre | Valeur |
+|---|---:|
+| Délai aléatoire | 2000 à 5000 ms |
+| Anti-rebond du bouton | 20 ms |
+| Lecture du potentiomètre dans le menu | Toutes les 100 ms |
+| Durée du trophée | 2000 ms |
+| Durée de l'animation | 4000 ms |
+| Intervalle des notes de musique | 300 ms |
+| Pause de la boucle principale | 1 ms |
 
-### Bouton-poussoir
+La boucle principale appelle les fonctions de gestion du son et du jeu afin de maintenir un programme organisé et réactif.
 
-| Broche | Arduino Nano ESP32 | GPIO |
-|---|---|---:|
-| Première borne | D2 | 5 |
-| Deuxième borne | GND | — |
+## 🔊 Rétroactions du système
 
-### Buzzer passif
+| Situation | Rétroaction |
+|---|---|
+| Préparation | DEL allumée et message d'attente |
+| Signal de départ | Écran OLED inversé avec le message GO |
+| Réaction réussie sans nouveau record | Son de 3000 Hz pendant 200 ms |
+| Échec | Son de 1000 Hz pendant 500 ms |
+| Nouveau record | Trophée, confettis, mélodie et DEL clignotante |
 
-| Broche | Arduino Nano ESP32 | GPIO |
-|---|---|---:|
-| VCC | 3.3V | — |
-| GND | GND | — |
-| Signal | D4 | 7 |
+## 🔌 Branchement final
 
-### LED intégrée
-
-| Composant | Arduino Nano ESP32 | GPIO |
-|---|---|---:|
-| LED intégrée | D13 | 48 |
-
-## 📌 Tableau récapitulatif
-
-| Composant | Broche | GPIO |
+| Composant | Broche Arduino | GPIO |
 |---|---|---:|
 | Potentiomètre | A0 | 1 |
 | OLED SDA | A1 | 2 |
 | OLED SCL | A2 | 3 |
-| Bouton | D2 | 5 |
-| Buzzer | D4 | 7 |
-| LED intégrée | D13 | 48 |
+| Bouton-poussoir | D2 | 5 |
+| Buzzer passif | D4 | 7 |
+| DEL intégrée | D13 | 48 |
 
-Tous les composants utilisent une masse GND commune.
+L'écran OLED utilise le protocole I2C avec une fréquence de communication de 100 kHz.
 
-La breadboard permet de distribuer l'alimentation de 3,3 V et le GND aux différents composants.
+Tous les composants utilisent une masse commune et les modules externes sont alimentés en 3,3 V.
 
-## 📂 Structure du projet
+## 🛡️ Gestion des erreurs
+
+| Situation | Comportement du programme |
+|---|---|
+| Appui avant le signal GO | Affichage d'un faux départ |
+| Réaction trop lente | Affichage d'un échec |
+| Rebond du bouton | Filtrage de 20 ms |
+| Écran OLED non détecté | Message d'erreur et arrêt du démarrage |
+| Fichier de records absent | Initialisation sans record |
+| Fichier JSON invalide | Gestion de l'erreur de lecture |
+| Erreur de sauvegarde | Message dans le terminal |
+| Erreur matérielle pendant le jeu | Arrêt du jeu, de la DEL et du buzzer |
+
+## 📂 Fichiers du projet
 
 | Fichier | Description |
 |---|---|
-| main.py | Programme principal du jeu |
-| boot.py | Configuration du démarrage |
-| ssd1306.py | Pilote de l'écran OLED |
-| README.md | Documentation du projet |
+| `main.py` | Programme principal du jeu |
+| `boot.py` | Configuration du démarrage |
+| `ssd1306.py` | Pilote de l'écran OLED |
+| `records.json` | Fichier de sauvegarde généré automatiquement |
+| `records.tmp` | Fichier temporaire utilisé pendant la sauvegarde |
+| `README.md` | Documentation complète du projet |
 
-## 🚀 Installation et démarrage
-
-1. Installer MicroPython sur l'Arduino Nano ESP32.
-2. Brancher les composants selon les tableaux précédents.
-3. Transférer les fichiers Python sur l'Arduino avec Pymakr.
-4. Redémarrer l'Arduino.
-5. Sélectionner une difficulté avec le potentiomètre.
-6. Appuyer sur le bouton pour commencer une partie.
-
-## 🎮 Comment jouer ?
-
-1. Tourner le potentiomètre pour choisir la difficulté.
-2. Appuyer sur le bouton.
-3. Attendre l'apparition du signal GO.
-4. Appuyer le plus rapidement possible.
-5. Consulter son temps de réaction.
-6. Essayer de battre son meilleur record.
-
-Attention : un appui avant le signal GO provoque un faux départ.
-
----
-
-# 🛠️ Difficultés rencontrées et solutions
-
-## Problème de détection de l'écran OLED
-
-Pendant le développement, l'écran OLED n'était plus détecté par l'Arduino.
-
-Le test I2C retournait une liste vide.
-
-### Solutions apportées
-
-- Vérification de l'alimentation.
-- Vérification des fils.
-- Tests individuels des composants.
-- Modification des broches I2C.
-- Remplacement des connexions utilisant plusieurs fils.
-- Utilisation de la breadboard pour distribuer l'alimentation.
-
-Les broches SDA et SCL ont été déplacées vers A1 et A2.
-
-Après ces modifications, l'écran a été détecté de nouveau à l'adresse 0x3C et le jeu est redevenu fonctionnel.
-
-Une surchauffe de l'écran avait également été observée. Après la modification du câblage, l'écran est redevenu froid. La cause exacte de la surchauffe n'a toutefois pas été confirmée.
-
-## Animation trop rapide
-
-La première version de l'animation de victoire était trop courte pour permettre au joueur de bien voir le trophée.
-
-### Solution
-
-La durée du trophée a été augmentée à 2 secondes et la durée totale de l'animation à 4 secondes.
-
----
-
-# 📦 Maquette et présentation physique
-
-Le projet prévoit un boîtier en carton inspiré d'une petite borne d'arcade.
-
-La disposition prévue est la suivante :
-
-- Écran OLED placé sur la partie avant.
-- Bouton accessible au joueur.
-- Potentiomètre accessible pour changer la difficulté.
-- Arduino et breadboard placés à l'intérieur.
-- Ouverture pour le câble USB-C.
-- Ouverture permettant d'entendre le buzzer.
-
-L'objectif est d'obtenir un montage propre, pratique et esthétique.
-
-L'écran devra être vérifié avant son installation définitive dans le boîtier en raison de la surchauffe observée pendant le développement.
-
----
-
-# ✅ Validation finale
+## 📊 Validation finale
 
 | Test | Résultat |
 |---|---|
 | Lecture du potentiomètre | ✅ Réussi |
-| Sélection des difficultés | ✅ Réussi |
-| Détection du bouton | ✅ Réussi |
-| Détection de l'écran OLED | ✅ Réussi |
-| Affichage du jeu | ✅ Réussi |
+| Sélection des trois difficultés | ✅ Réussi |
+| Fonctionnement du bouton | ✅ Réussi |
+| Communication I2C | ✅ Réussi |
+| Affichage OLED | ✅ Réussi |
 | Mesure du temps de réaction | ✅ Réussi |
 | Détection des faux départs | ✅ Réussi |
 | Détection des réactions trop lentes | ✅ Réussi |
 | Fonctionnement du buzzer | ✅ Réussi |
-| Fonctionnement de la LED | ✅ Réussi |
+| Fonctionnement de la DEL | ✅ Réussi |
 | Animation du trophée | ✅ Réussi |
 | Intégration des composants | ✅ Réussi |
+| Sauvegarde JSON | Implémentée |
+| Conservation des records après redémarrage | À valider |
 | Finition du boîtier | À finaliser |
 
 ---
-
-# 🤖 Utilisation de l'intelligence artificielle
-
-Dans le cadre de ce projet, j'ai utilisé ChatGPT comme outil d'assistance pour le développement et la documentation.
-
-L'intelligence artificielle m'a aidé à :
-
-- Écrire et améliorer le code MicroPython.
-- Organiser les différentes fonctions du programme.
-- Mettre en place la machine à états.
-- Comprendre la gestion du temps avec ticks_ms() et ticks_diff().
-- Ajouter les trois niveaux de difficulté.
-- Développer la gestion des records en mémoire RAM.
-- Créer l'animation du trophée et des confettis.
-- Résoudre les problèmes de communication I2C.
-- Identifier les problèmes possibles de branchement.
-- Rédiger, structurer et organiser le fichier README.md.
-
-J'ai réalisé les branchements physiques, les tests individuels des composants, le transfert du programme sur l'Arduino et les essais du système complet.
-
-Les suggestions de l'intelligence artificielle ont été adaptées en fonction des résultats obtenus avec le matériel réel.
-
----
-
-# 📚 Conclusion
-
-Le projet Reflex Challenge m'a permis de mettre en pratique plusieurs notions étudiées dans le cours de système embarqué interactif.
-
-J'ai utilisé des entrées analogiques et numériques, des sorties PWM et numériques, le protocole I2C, une machine à états ainsi que la gestion du temps sans attente bloquante prolongée.
-
-Le projet m'a également permis de développer mes compétences en programmation MicroPython, en branchement électronique et en résolution de problèmes matériels et logiciels.
-
-La version finale du jeu propose trois difficultés, des effets visuels et sonores, une conservation des records en mémoire RAM et une animation de victoire.
-
----
-
-**Projet réalisé par Djamel Eddine Benaros — Automne 2026**
