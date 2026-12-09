@@ -10,30 +10,39 @@ import os
 # CONFIGURATION DES COMPOSANTS
 # ==========================================
 
-# Potentiometre
+# Potentiometre : A0
 pot = ADC(Pin(1))
 pot.atten(ADC.ATTN_11DB)
 
-# Bouton-poussoir
+# Bouton : D2
 bouton = Pin(5, Pin.IN, Pin.PULL_UP)
 
-# DEL integree
+# DEL integree : D13
 led = Pin(48, Pin.OUT)
 led.value(0)
 
-# Buzzer passif
+# Buzzer : D4
 buzzer = PWM(Pin(7))
 buzzer.freq(2000)
 buzzer.duty_u16(65535)
 
 # Ecran OLED
-i2c = SoftI2C(
-    sda=Pin(11),
-    scl=Pin(12),
-    freq=400000
-)
+# SDA : A4
+# SCL : A5
 
-oled = SSD1306_I2C(128, 64, i2c)
+i2c = SoftI2C(sda=Pin(2), scl=Pin(3), freq=100000)
+
+appareils = i2c.scan()
+print("Appareils I2C :", appareils)
+
+if 60 in appareils:
+    adresse = 60
+elif 61 in appareils:
+    adresse = 61
+else:
+    raise OSError("Ecran OLED non detecte")
+
+oled = SSD1306_I2C(128, 64, i2c, addr=adresse)
 
 # ==========================================
 # VARIABLES DU JEU
@@ -59,7 +68,6 @@ ancien_bouton = bouton.value()
 bouton_stable = ancien_bouton
 dernier_changement = ticks_ms()
 
-# Lecture du potentiometre
 derniere_lecture = ticks_ms()
 
 # Variables du buzzer
@@ -73,6 +81,9 @@ derniere_image = -1
 derniere_note = -1
 temps_record = 0
 
+DUREE_TROPHEE = 2000
+DUREE_ANIMATION = 4000
+
 # Melodie de victoire
 melodie = [523, 659, 784, 1047, 784, 1047]
 
@@ -82,14 +93,12 @@ melodie = [523, 659, 784, 1047, 784, 1047]
 
 def sauvegarder_records():
     try:
-        # Ecriture dans un fichier temporaire
         with open("records.tmp", "w") as fichier:
             json.dump(records, fichier)
 
-        # Remplacement du fichier de sauvegarde
         os.rename("records.tmp", "records.json")
 
-        print("Records sauvegardes")
+        print("Records sauvegardes :", records)
 
     except OSError as erreur:
         print("Erreur de sauvegarde :", erreur)
@@ -112,10 +121,10 @@ def charger_records():
         print("Records charges :", records)
 
     except (OSError, ValueError):
-        print("Aucun record sauvegarde valide")
+        print("Aucun record sauvegarde")
 
 # ==========================================
-# GESTION DE L'ECRAN OLED
+# GESTION DE L'ECRAN
 # ==========================================
 
 def afficher(*lignes):
@@ -245,8 +254,8 @@ def commencer_partie():
 
     led.value(1)
 
-    # Delai aleatoire de 2 a 6 secondes
-    delai = randint(2000, 6000)
+    # Delai aleatoire de 2 a 5 secondes
+    delai = randint(2000, 5000)
 
     debut_attente = ticks_ms()
     etat = "PREPARATION"
@@ -259,7 +268,6 @@ def signal_depart():
     global etat
     global debut_reaction
 
-    # Fond lumineux et texte noir
     oled.fill(1)
 
     oled.text("GO !!!", 40, 20, 0)
@@ -298,7 +306,7 @@ def dessiner_trophee():
     texte_centre("BRAVO !", 52)
 
 # ==========================================
-# DESSIN DES CONFETTIS
+# CONFETTIS ANIMES
 # ==========================================
 
 def dessiner_confettis(image):
@@ -323,7 +331,6 @@ def commencer_animation(temps):
     global son_actif
 
     temps_record = temps
-
     debut_animation = ticks_ms()
 
     derniere_image = -1
@@ -347,7 +354,7 @@ def gerer_animation():
     ecoule = ticks_diff(ticks_ms(), debut_animation)
 
     # Fin de l'animation apres 4 secondes
-    if ecoule >= 4000:
+    if ecoule >= DUREE_ANIMATION:
 
         led.value(0)
         buzzer.duty_u16(65535)
@@ -366,7 +373,7 @@ def gerer_animation():
     # Clignotement de la DEL
     led.value((ecoule // 100) % 2)
 
-    # Melodie de victoire
+    # Melodie : une note toutes les 300 ms
     note = ecoule // 300
 
     if note != derniere_note:
@@ -391,18 +398,17 @@ def gerer_animation():
 
     oled.fill(0)
 
-    # Confettis pendant toute l'animation
     dessiner_confettis(image)
 
-    # Premiere partie : trophee
-    if ecoule < 500:
+    # Trophee pendant 2 secondes
+    if ecoule < DUREE_TROPHEE:
 
         oled.fill_rect(34, 2, 60, 46, 0)
         oled.fill_rect(32, 49, 64, 15, 0)
 
         dessiner_trophee()
 
-    # Deuxieme partie : texte clignotant
+    # Nouveau record pendant 2 secondes
     else:
 
         oled.fill_rect(20, 10, 88, 44, 0)
@@ -427,7 +433,6 @@ def afficher_resultat(temps):
 
     nouveau_record = record is None or temps < record
 
-    # Si le joueur bat son record
     if nouveau_record:
 
         records[mode] = temps
@@ -438,7 +443,6 @@ def afficher_resultat(temps):
 
         return
 
-    # Si le joueur ne bat pas son record
     led.value(0)
 
     afficher(
@@ -470,13 +474,12 @@ def afficher_echec(message):
         "Appuie: menu"
     )
 
-    # Son grave
     jouer_son(1000, 500)
 
     etat = "ECHEC"
 
 # ==========================================
-# GESTION DES SIX ETATS DU JEU
+# GESTION DES SIX ETATS
 # ==========================================
 
 def gerer_jeu():
@@ -486,9 +489,7 @@ def gerer_jeu():
     appui = lire_bouton()
     maintenant = ticks_ms()
 
-    # --------------------------------------
     # ETAT 1 : ATTENTE
-    # --------------------------------------
 
     if etat == "ATTENTE":
 
@@ -506,9 +507,7 @@ def gerer_jeu():
         if appui is not None:
             commencer_partie()
 
-    # --------------------------------------
     # ETAT 2 : PREPARATION
-    # --------------------------------------
 
     elif etat == "PREPARATION":
 
@@ -523,9 +522,7 @@ def gerer_jeu():
             else:
                 signal_depart()
 
-    # --------------------------------------
     # ETAT 3 : REACTION
-    # --------------------------------------
 
     elif etat == "REACTION":
 
@@ -546,17 +543,13 @@ def gerer_jeu():
 
             afficher_echec("Trop lent !")
 
-    # --------------------------------------
     # ETAT 4 : ANIMATION DU RECORD
-    # --------------------------------------
 
     elif etat == "ANIMATION_RECORD":
 
         gerer_animation()
 
-    # --------------------------------------
     # ETATS 5 ET 6 : RESULTAT OU ECHEC
-    # --------------------------------------
 
     elif etat == "RESULTAT" or etat == "ECHEC":
 
@@ -568,7 +561,7 @@ def gerer_jeu():
             afficher_menu()
 
 # ==========================================
-# INITIALISATION DU SYSTEME
+# INITIALISATION
 # ==========================================
 
 charger_records()
@@ -576,6 +569,8 @@ charger_records()
 lire_difficulte()
 
 afficher_menu()
+
+print("Reflex Challenge demarre")
 
 # ==========================================
 # BOUCLE PRINCIPALE
